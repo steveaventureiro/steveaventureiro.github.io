@@ -49,6 +49,26 @@ a{-webkit-tap-highlight-color:transparent}
 @keyframes fade{from{opacity:0}}
 #load{position:absolute;left:0;right:0;top:14%;text-align:center;color:#fff;text-shadow:2px 2px 0 #3f3f3f;font-size:14px;pointer-events:none}
 
+/* ---------- setores da base: plaquinhas (etiqueta de nome do jogo), balão (tooltip oficial) e botão de explorar ---------- */
+.tags{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;font:14px/1 var(--mc);color:#fff;background:#0000008c;border:0;padding:4px 7px 3px;cursor:pointer;white-space:nowrap;text-shadow:2px 2px 0 #3f3f3f}
+.tag::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:#0000008c;border-bottom:0}
+.tag:hover,.tag:focus-visible{color:#ffff55;background:#000000b3;outline:2px solid #fff}
+.explorar{position:absolute;left:10px;top:10px;z-index:3;font:14px var(--mc);color:#fff;padding:7px 12px;cursor:pointer;
+  border:6px solid transparent;border-image:url(assets/button.png) 3 fill/6px stretch;image-rendering:pixelated;text-shadow:2px 2px 0 #3f3f3f}
+.explorar:hover,.explorar:focus-visible{border-image-source:url(assets/button_hi.png);color:#ffffa0;outline:none}
+.balao{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(92%,380px);z-index:4;color:#fff;animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
+.balao b{display:block;font:400 17px/1.2 var(--mc);color:#ffff55;text-shadow:2px 2px 0 #3f3f00}
+.balao p{margin:6px 0 10px;font:600 14px/1.35 var(--sans);color:#f0f0f0}
+.bAcoes{display:flex;gap:8px}
+.bEntra,.bVolta{font:15px var(--mc);color:#fff;text-decoration:none;padding:8px 12px;cursor:pointer;text-shadow:2px 2px 0 #3f3f3f;border:6px solid transparent;border-image:url(assets/button.png) 3 fill/6px stretch;image-rendering:pixelated}
+.bEntra{flex:1;text-align:center;border-image-source:url(assets/button_hi.png);color:#ffffa0}
+.bEntra:focus-visible,.bVolta:focus-visible,.bVolta:hover{border-image-source:url(assets/button_hi.png);outline:2px solid #fff}
+.balao[hidden],.explorar[hidden],.tag[hidden]{display:none}
+.tag::before{content:"";position:absolute;inset:-12px -6px}   /* área de toque maior que a plaquinha */
+.title{transition:opacity .35s}
+.modo-setor .title{opacity:0;pointer-events:none}
+
 /* ---------- logo: letras do jogo, textura do bloco de ouro, extrusão em degraus ---------- */
 .hd{position:relative;height:0;z-index:2;pointer-events:none}
 .title{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:inline-block;white-space:nowrap;text-align:center;margin:0;font:clamp(30px,9vw,46px)/1.02 var(--mc);letter-spacing:1px}
@@ -147,6 +167,12 @@ a{-webkit-tap-highlight-color:transparent}
   <img class="sun" src="assets/sun.png" alt="">
   <div class="clouds"></div><div class="clouds b"></div>
   <div class="stage" id="stage" role="button" tabindex="0" aria-label="Toque no Steve para ele pular"><div id="load">Carregando a Skybase...</div></div>
+  <div class="tags" id="tags"></div>
+  <button type="button" class="explorar" id="explorar" hidden>Explorar a Skybase</button>
+  <div class="balao tip" id="balao" role="dialog" aria-labelledby="bTit" hidden>
+    <b id="bTit"></b><p id="bTxt"></p>
+    <div class="bAcoes"><a class="bEntra" id="bEntra" href="#" target="_blank" rel="noopener">Entrar<span class="sr"> (abre em nova aba)</span></a><button type="button" class="bVolta" id="bVolta">Voltar</button></div>
+  </div>
 </section>
 <header class="hd">
   <h1 class="title"><span class="bk" aria-hidden="true">STEVE<br>AVENTUREIRO</span><span class="fr">STEVE<br>AVENTUREIRO</span><span class="splash" id="splash" aria-hidden="true"></span></h1>
@@ -183,6 +209,7 @@ const REDES = [   /* a hotbar: 5 espaços */
 ];
 const AFILIADO = '#LINK-DE-AFILIADO';   /* Achadinhos do Steve: aparece quando tiver o link */
 const EMAIL = 'steveaventureiroai@gmail.com';
+window.LINKS = {yt: YT, jogo: JOGO, tk: REDES[0].u, ig: REDES[1].u, sp: REDES[2].u, dc: REDES[3].u, wa: REDES[4].u, email: EMAIL, afiliado: AFILIADO};   /* os setores da base 3D usam estes links */
 const SPLASH = ['Feito com blocos!', 'Stevinho aprovou!', 'Também no Spotify!', 'Toca no Steve!', 'Jogue o Wilson!', 'Cuidado, Creeper!'];   /* até 20 letras */
 const I = {
   yt:'<svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#f00"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#fff"/></svg>',
@@ -233,7 +260,7 @@ const conq = document.getElementById('conq'), conqTx = document.getElementById('
 let conqT = 0;
 function conquista(tx) { conqTx.textContent = tx; conq.classList.add('on'); clearTimeout(conqT); conqT = setTimeout(() => conq.classList.remove('on'), 2600); }
 document.addEventListener('click', e => {
-  const b = e.target.closest('.btn,.hb,.jogo'); if (!b) return;
+  const b = e.target.closest('.btn,.hb,.jogo,.bEntra'); if (!b) return;
   click(); crumble(e.clientX, e.clientY, b.id === 'sub' ? 'stone' : 'dirt');
   if (b.id === 'sub') conquista('Rumo à inscrição!');
   else if (b.dataset.conq) conquista(b.dataset.conq);
@@ -249,6 +276,6 @@ window.SA = {click, crumble, reduce};   /* usado pela cena 3D (assets/cena.js) *
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
-<script defer src="assets/cena.js?v=6"></script>
+<script defer src="assets/cena.js?v=23"></script>
 </body>
 </html>
