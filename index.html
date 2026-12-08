@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steve Aventureiro · links</title>
+<meta name="description" content="Minecraft com humor, curiosidades e muito caos. Todos os links do Steve Aventureiro: YouTube, jogo Cocô Assassino, TikTok, Instagram, Spotify e parcerias.">
+<meta name="theme-color" content="#5f8fff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steve Aventureiro · links">
+<meta property="og:description" content="Minecraft com humor, curiosidades e muito caos. +213 mil inscritos no YouTube.">
+<meta property="og:url" content="https://steveaventureiro.github.io/">
+<link rel="canonical" href="https://steveaventureiro.github.io/">
+<meta property="og:image" content="https://steveaventureiro.github.io/assets/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O Steve Aventureiro acenando na Skybase, em Minecraft">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:image" content="https://steveaventureiro.github.io/assets/og.jpg?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="claude:search" content="Página de links (link na bio) do canal Steve Aventureiro, com cara de Minecraft. No topo, o personagem amarelo do canal em 3D de blocos acena em cima de uma Skybase do clipe, a base no céu do mundo onde o canal gravou, montada com os modelos oficiais, sob céu com sol e nuvens em pixel, com um texto amarelo de splash girando. Rolando a página você desce pelas camadas do mundo (terra, pedra, diamante, bedrock) e os links são botões de menu do jogo: YouTube, jogo Cocô Assassino, TikTok, Instagram, Spotify, achadinhos e parcerias.">
+<style>
+/* VOICE: o menu do jogo que o público abre todo dia, com o personagem do canal no lugar do panorama
+   IDEA: rolar a página = cavar o mundo: céu com a Skybase → terra (perfil, hotbar das redes, cards) → pedra e diamante → bedrock
+   PICTURE: a Skybase real do clipe em WebGL, com sombra, névoa e o Steve acenando; logo dourado com textura do bloco de ouro
+   COLOUR: céu do jogo, terra escurecida, cinza dos botões oficiais, ouro #ffd21f de destaque, vermelho do YouTube só no YouTube
+   TYPE: fonte do Minecraft para títulos e botões + sans do sistema para as linhas de apoio
+   LAYOUT: coluna de 460px; herói 3D, perfil com avatar, hotbar das 5 redes, card grande do YouTube, card do jogo com a arte, parcerias */
+@font-face{font-family:MC;src:url(assets/mc.ttf) format("truetype");font-display:swap}
+:root{color-scheme:dark;--mc:MC,"Courier New",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ouro:#ffd21f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1d1d1d;color:#fff;font:16px/1.4 var(--mc);overflow-x:clip;-webkit-font-smoothing:none}
+img{image-rendering:pixelated;image-rendering:crisp-edges;max-width:100%}
+a{-webkit-tap-highlight-color:transparent}
+
+/* ---------- céu + cena 3D ---------- */
+.sky{position:relative;height:clamp(280px,min(100vw,52svh),480px);overflow:hidden;background:linear-gradient(#4f82f5 0,#7ba4ff 45%,#c9dcff 100%)}
+.sky::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,#0000 55%,#0b1a3a66 100%),linear-gradient(#0000 70%,#1b103599 100%)}
+.clouds{position:absolute;left:0;right:0;top:4%;height:90px;opacity:.85;background:url(assets/clouds.png) 0 0/2048px 2048px;image-rendering:pixelated;animation:cl 160s linear infinite}
+.clouds.b{top:14%;height:60px;opacity:.5;background-position:-700px -300px;animation-duration:240s}
+@keyframes cl{to{background-position-x:-2048px}}
+.sun{position:absolute;right:8%;top:5%;width:110px;height:110px;mix-blend-mode:screen}
+.stage{position:absolute;inset:0;cursor:pointer;touch-action:manipulation;background:url(assets/poster.jpg) center 55%/cover no-repeat}
+.stage.live{background:none}
+.stage:focus-visible{outline:3px solid #ff0;outline-offset:-6px}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;animation:fade .5s ease-out}
+@keyframes fade{from{opacity:0}}
+#load{position:absolute;left:0;right:0;top:14%;text-align:center;color:#fff;text-shadow:2px 2px 0 #3f3f3f;font-size:14px;pointer-events:none}
+
+/* ---------- logo: letras do jogo, textura do bloco de ouro, extrusão em degraus ---------- */
+.hd{position:relative;height:0;z-index:2;pointer-events:none}
+.title{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:inline-block;white-space:nowrap;text-align:center;margin:0;font:clamp(30px,9vw,46px)/1.02 var(--mc);letter-spacing:1px}
+.title .bk{position:absolute;inset:0;color:#2a1700;-webkit-text-stroke:8px #1b1035;
+  text-shadow:0 2px 0 #5a3400,0 4px 0 #4a2a00,0 6px 0 #3a2000,0 8px 0 #1b1035,0 12px 10px #0008}
+.title .fr{position:relative;background:url(assets/gold_block.png) 0 0/48px 48px;-webkit-background-clip:text;background-clip:text;color:transparent;image-rendering:pixelated;
+  filter:drop-shadow(0 -1px 0 #fff8c0) saturate(1.15)}
+.splash{position:absolute;right:-12px;bottom:-24px;color:#ff0;text-shadow:2px 2px 0 #3f3f00;font-size:clamp(15px,1.6vw,22px);white-space:nowrap;transform:rotate(-16deg);animation:spl .55s ease-in-out infinite alternate}
+@keyframes spl{to{transform:rotate(-16deg) scale(1.1)}}
+
+/* ---------- camadas de bloco ---------- */
+.grass{height:48px;background:url(assets/grass_side.png) 0 0/48px 48px repeat-x;image-rendering:pixelated;box-shadow:0 8px 0 #0000003d inset}
+.layer{background-size:64px 64px;image-rendering:pixelated;padding:22px 16px}
+.dirt{background-image:linear-gradient(#000000a6,#00000099),url(assets/dirt.png);padding-top:12px;padding-bottom:30px}
+.stone{background-image:linear-gradient(#00000066,#00000066),url(assets/stone.png);text-align:center;padding:30px 16px}
+.bed{background-image:linear-gradient(#0000004d,#0000004d),url(assets/bedrock.png);text-align:center;padding:26px 16px 34px}
+.wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+
+/* ---------- painel = sprites oficiais do tooltip (fundo + moldura, 9-slice em 2x) ---------- */
+.tip{position:relative;border:18px solid transparent;border-image:url(assets/tooltip_bg.png) 9 fill/18px stretch;image-rendering:pixelated}
+.tip::before{content:"";position:absolute;inset:-18px;border:20px solid transparent;border-image:url(assets/tooltip_frame.png) 10/20px stretch;image-rendering:pixelated;pointer-events:none}
+
+/* ---------- perfil ---------- */
+.perfil{text-align:center;margin-top:-2px}
+.perfil p{text-wrap:balance;margin:0;font:600 15px/1.35 var(--sans);color:#f2f2f2;text-shadow:1px 1px 0 #000}
+.perfil b{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font:15px var(--mc);color:var(--ouro);font-weight:400;text-shadow:2px 2px 0 #3f2a00;white-space:nowrap}
+.perfil b svg{width:18px;height:18px}
+
+/* ---------- hotbar das redes (sprite oficial da hotbar) ---------- */
+.sec{color:#fff;text-shadow:2px 2px 0 #2a2a2a;font-size:15px;margin:6px 2px -4px}
+.hotbar{position:relative;width:306px;max-width:100%;aspect-ratio:102/22;margin:0 auto;background:url(assets/hotbar5.png) 0 0/100% 100%;image-rendering:pixelated;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 calc(100%/102) 0 calc(100%/102)}
+.hb{position:relative;display:grid;place-items:center;text-decoration:none;color:#fff;outline:none}
+.hb svg{width:58%;height:58%;transition:transform .12s}
+.hb::before{content:"";position:absolute;left:calc(-100%/20);top:calc(-100%/22);width:calc(100%*24/20);height:calc(100%*23/22);background:url(assets/hotbar_selection.png) 0 0/100% 100%;image-rendering:pixelated;opacity:0;transition:opacity .12s}
+.hb:hover::before,.hb:focus-visible::before,.hb.sel::before{opacity:1}
+.hb:hover svg,.hb:focus-visible svg{transform:translateY(-3px) scale(1.08)}
+.hb .nm{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);font:600 13px/1 var(--sans);color:#e8e8e8;white-space:nowrap;text-shadow:1px 1px 0 #000}
+.hotwrap{padding-bottom:28px}
+
+/* ---------- botões no estilo do menu ---------- */
+.btn{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:6px 12px 6px 8px;text-decoration:none;color:#fff;
+  border:9px solid transparent;border-image:url(assets/button.png) 3 fill/9px stretch;image-rendering:pixelated;text-shadow:2px 2px 0 #3f3f3f}
+.btn:hover,.btn:focus-visible{border-image-source:url(assets/button_hi.png);color:#ffffa0;outline:none}
+.btn:active{transform:translateY(2px)}
+.slot{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737}
+.slot img{width:32px;height:32px}
+.slot svg{width:28px;height:28px}
+.tx{flex:1;display:flex;flex-direction:column;gap:4px;line-height:1.15}
+.tx strong{font-weight:400;font-size:17px}
+.tx span{font:600 13px/1.25 var(--sans);color:#fff;text-shadow:1px 1px 0 #2a2a2a}
+.seta{flex:none;font-size:20px;color:#ffffffb3}
+.big{min-height:76px}.big .tx strong{font-size:clamp(17px,4.9vw,19px);color:#ff5;white-space:nowrap}.big .slot{width:50px;height:50px}.big .slot svg{width:32px;height:32px}
+
+/* ---------- card do jogo ---------- */
+.jogo{display:block;text-decoration:none;color:#fff;outline:none;transition:transform .12s;border-width:14px}
+.jogo::before{inset:-14px}
+.jogo:hover,.jogo:focus-visible{transform:translateY(-3px)}
+.jogo:focus-visible::after{content:"";position:absolute;inset:-6px;outline:3px solid #ff0}
+.jogo .arte{display:block;width:100%;aspect-ratio:1024/500;object-fit:cover;image-rendering:auto}
+.jogo .pe{display:flex;align-items:center;gap:12px;padding:12px 2px 0}
+.jogo .tx strong{font-size:17px;color:#ffe066}
+.jogo .tx span{color:#e9defc;text-shadow:none}
+.baixar{flex:none;font:15px var(--mc);color:#fff;background:#3c8527;padding:9px 12px;border:2px solid #000;box-shadow:inset 0 -4px 0 #1d4d12,inset 0 2px 0 #6fcf4f;text-shadow:2px 2px 0 #1d4d12;white-space:nowrap}
+.jogo:hover .baixar{background:#4a9b31}
+
+/* ---------- pedra e bedrock ---------- */
+.ore{display:flex;justify-content:center;gap:10px;margin:0 auto 12px}
+.ore img{width:56px;height:56px;cursor:pointer;transition:transform .1s}.ore img:active{transform:scale(.9)}
+.stone p{margin:0 0 14px;text-shadow:2px 2px 0 #3f3f3f;font-size:15px}
+.stone .btn{max-width:460px;margin:0 auto;text-align:left}
+.bed p{margin:0 auto;max-width:40ch;font:600 12px/1.5 var(--sans);color:#d6d6d6;text-shadow:1px 1px 0 #000}
+.bed .c{font:13px var(--mc);color:#fff;margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- conquista (sprite oficial do aviso de conquista) ---------- */
+.conq{position:fixed;top:14px;right:14px;width:320px;height:64px;padding:12px 12px 0 60px;background:url(assets/advancement.png) 0 0/100% 100%;image-rendering:pixelated;z-index:10;
+  transform:translateY(-110px);transition:transform .35s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
+.conq.on{transform:none}
+.conq img{position:absolute;left:16px;top:16px;width:32px;height:32px}
+.conq b{display:block;color:#ff0;font-weight:400;font-size:14px}
+.conq span{display:block;color:#fff;font-size:14px;margin-top:4px}
+.pt{position:fixed;width:10px;height:10px;pointer-events:none;z-index:9;background-size:40px 40px;image-rendering:pixelated}
+
+/* ---------- entrada dos itens ---------- */
+.in{opacity:0;animation:pop .45s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+@media(max-width:360px){.jogo .pe{flex-wrap:wrap}.baixar{width:100%;text-align:center}}
+@media(min-width:900px){.sky{height:clamp(420px,62svh,560px)}.title{font-size:clamp(44px,4.4vw,60px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.in{opacity:1}}
+</style>
+</head>
+<body>
+<section class="sky" aria-label="Steve Aventureiro acenando na Skybase">
+  <img class="sun" src="assets/sun.png" alt="">
+  <div class="clouds"></div><div class="clouds b"></div>
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Toque no Steve para ele pular"><div id="load">Carregando a Skybase...</div></div>
+</section>
+<header class="hd">
+  <h1 class="title"><span class="bk" aria-hidden="true">STEVE<br>AVENTUREIRO</span><span class="fr">STEVE<br>AVENTUREIRO</span><span class="splash" id="splash" aria-hidden="true"></span></h1>
+</header>
+<div class="grass"></div>
+<main class="layer dirt">
+  <div class="wrap" id="links"></div>
+</main>
+<section class="layer stone">
+  <div class="ore" id="ore" aria-hidden="true"><img src="assets/diamond_ore.png" alt=""><img src="assets/diamond_ore.png" alt=""><img src="assets/diamond_ore.png" alt=""></div>
+  <p>Você cavou até os diamantes!<br>Então já se inscreve, né?</p>
+  <a class="btn big" id="sub" href="https://www.youtube.com/@SteveAventureiro?sub_confirmation=1" target="_blank" rel="noopener">
+    <span class="slot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#f00"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#fff"/></svg></span>
+    <span class="tx"><strong>Inscrever no canal</strong><span>Abre o YouTube direto no botão de inscrição</span></span><span class="seta" aria-hidden="true">›</span><span class="sr"> (abre em nova aba)</span>
+  </a>
+</section>
+<footer class="layer bed">
+  <div class="c">© Steve Aventureiro</div>
+  <p>Não é um produto oficial do Minecraft. Não aprovado nem associado à Mojang ou à Microsoft.</p>
+</footer>
+<div class="conq" id="conq" role="status" aria-live="polite"><img src="assets/diamond_ore.png" alt=""><b>Conquista obtida!</b><span id="conqTx"></span></div>
+
+<script>
+{
+/* ===== LINKS (botão com link "#..." não aparece: nada quebrado no ar) ===== */
+const YT = 'https://www.youtube.com/@SteveAventureiro';
+const JOGO = 'https://play.google.com/store/apps/details?id=com.cocoassassino.wilson&utm_source=linkbio&utm_campaign=lancamento';
+const REDES = [   /* a hotbar: 5 espaços */
+  {ic:'tk', t:'TikTok', u:'https://www.tiktok.com/@steve.aventureiro'},
+  {ic:'ig', t:'Instagram', u:'https://www.instagram.com/steveaventureiro/'},
+  {ic:'sp', t:'Spotify', u:'https://open.spotify.com/artist/4fD3ALA5rTdiap7bI2uOiU'},
+  {ic:'dc', t:'Discord', u:'https://discord.gg/AWwSDRPnBV'},
+  {ic:'wa', t:'WhatsApp', u:'https://whatsapp.com/channel/0029VbCcH2f8vd1Q9VqhO02L'}
+];
+const AFILIADO = '#LINK-DE-AFILIADO';   /* Achadinhos do Steve: aparece quando tiver o link */
+const EMAIL = 'steveaventureiroai@gmail.com';
+const SPLASH = ['Feito com blocos!', 'Stevinho aprovou!', 'Também no Spotify!', 'Toca no Steve!', 'Jogue o Wilson!', 'Cuidado, Creeper!'];   /* até 20 letras */
+const I = {
+  yt:'<svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#f00"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#fff"/></svg>',
+  tk:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#111"/><path d="M13.5 4h2.6c.2 1.7 1.6 3 3.4 3.1v2.6c-1.3 0-2.5-.4-3.4-1.1V15a5 5 0 1 1-5-5v2.7a2.3 2.3 0 1 0 2.4 2.3z" fill="#fff"/></svg>',
+  ig:'<svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#g)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.3" cy="7.7" r="1.1" fill="#fff"/></svg>',
+  dc:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#5865f2"/><path d="M7.2 7.6c1.3-.6 2.6-.9 3.3-1l.3.7c.8-.1 1.6-.1 2.4 0l.3-.7c.7.1 2 .4 3.3 1 1.6 2.4 2.3 4.9 2.1 7.4-1.2.9-2.5 1.5-3.6 1.8l-.8-1.2c.5-.2 1-.4 1.4-.7l-.3-.2c-2.5 1.1-5.3 1.1-7.8 0l-.3.2c.4.3.9.5 1.4.7l-.8 1.2c-1.1-.3-2.4-.9-3.6-1.8-.3-2.9.5-5.3 2.1-7.4z" fill="#fff"/><circle cx="9.6" cy="12.6" r="1.3" fill="#5865f2"/><circle cx="14.4" cy="12.6" r="1.3" fill="#5865f2"/></svg>',
+  wa:'<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#25d366"/><path d="M12 4.6a7.4 7.4 0 0 0-6.4 11.1L4.6 19.4l3.8-1A7.4 7.4 0 1 0 12 4.6z" fill="#fff"/><path d="M9.3 8.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .4.6 1 1.4 1.8 2.4 2.3.2.1.3.1.4 0l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.2.3.4 0 .5-.2 1.1-.6 1.4-.5.4-1.2.5-1.8.3-1.6-.5-3-1.5-4-2.8-.7-.9-1.2-1.9-1.1-3 .1-.6.4-1.1.9-1.4z" fill="#25d366"/></svg>',
+  sp:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1db954"/><path d="M6 9.2c4-1.2 8.6-.8 12 1.1M6.8 12.4c3.3-.9 6.8-.6 9.7 1M7.6 15.4c2.6-.6 5.2-.4 7.4.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ok = u => u && !u.startsWith('#');
+const NOVA = '<span class="sr"> (abre em nova aba)</span>';
+let n = 0; const d = () => `style="animation-delay:${(.15 + (n++) * .07).toFixed(2)}s"`;
+
+const html = [
+  `<div class="perfil in" ${d()}><p>Minecraft com humor, curiosidades e muito caos!</p><b>${I.yt}+213 mil inscritos</b></div>`,
+  `<a class="btn big in" ${d()} href="${YT}" target="_blank" rel="noopener" data-conq="Hora do vídeo!">
+     <span class="slot" aria-hidden="true">${I.yt}</span><span class="tx"><strong>Canal no YouTube</strong><span>Humor e caos no Minecraft</span></span><span class="seta" aria-hidden="true">›</span>${NOVA}</a>`,
+  ok(JOGO) ? `<a class="jogo tip in" ${d()} href="${esc(JOGO)}" target="_blank" rel="noopener" data-conq="Rumo à Play Store!">
+     <img class="arte" src="assets/wilson.jpg" alt="Arte do jogo Wilson, o Cocô Assassino: o cocô de bandana com duas metralhadoras enfrentando uma horda">
+     <span class="pe"><span class="tx"><strong>Wilson, o Cocô Assassino</strong><span>Meu jogo no Android. Você escapa?</span></span><span class="baixar">Jogar</span></span>${NOVA}</a>` : '',
+  `<div class="sec in" ${d()}>Siga o Steve</div>`,
+  `<nav class="hotwrap in" ${d()} aria-label="Redes sociais"><div class="hotbar">${REDES.filter(r => ok(r.u)).map((r, i) =>
+     `<a class="hb${i === 0 ? ' sel' : ''}" href="${esc(r.u)}" target="_blank" rel="noopener" aria-label="${esc(r.t)} (abre em nova aba)">${I[r.ic]}<span class="nm" aria-hidden="true">${esc(r.t)}</span></a>`).join('')}</div></nav>`,
+  ok(AFILIADO) ? `<a class="btn in" ${d()} href="${esc(AFILIADO)}" target="_blank" rel="noopener"><span class="slot" aria-hidden="true"><img src="assets/emerald.png" alt=""></span><span class="tx"><strong>Achadinhos do Steve</strong><span>O que eu uso e recomendo (link de afiliado)</span></span>${NOVA}</a>` : '',
+  EMAIL ? `<a class="btn in" ${d()} href="mailto:${esc(EMAIL)}" data-mail="1"><span class="slot" aria-hidden="true"><img src="assets/writable_book.png" alt=""></span>
+     <span class="tx"><strong>Parcerias e marcas</strong><span>${esc(EMAIL)} · toque para copiar</span></span></a>` : ''
+];
+document.getElementById('links').innerHTML = html.join('');
+document.getElementById('splash').textContent = SPLASH[Math.floor(Math.random() * SPLASH.length)];
+
+/* som oficial de clique do jogo + partículas de bloco quebrando + aviso de conquista */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('anim');  /* ?anim força a animação (teste) */
+const snd = new Audio('assets/click.mp3'); snd.volume = .5;
+const click = () => { try { snd.currentTime = 0; snd.play().catch(() => {}); } catch (e) {} };
+function crumble(x, y, tex) {
+  if (reduce) return;
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('i'); p.className = 'pt';
+    p.style.cssText = `left:${x}px;top:${y}px;background-image:url(assets/${tex}.png);background-position:${-Math.floor(Math.random() * 4) * 10}px ${-Math.floor(Math.random() * 4) * 10}px`;
+    document.body.appendChild(p);
+    const dx = (Math.random() - .5) * 120, up = 30 + Math.random() * 40;
+    p.animate([{transform:'translate(0,0)'},{transform:`translate(${dx * .6}px,${-up}px)`},{transform:`translate(${dx}px,${90 + Math.random() * 60}px)`,opacity:0}],
+      {duration:700 + Math.random() * 300, easing:'cubic-bezier(.2,.6,.6,1)'}).onfinish = () => p.remove();
+  }
+}
+const conq = document.getElementById('conq'), conqTx = document.getElementById('conqTx');
+let conqT = 0;
+function conquista(tx) { conqTx.textContent = tx; conq.classList.add('on'); clearTimeout(conqT); conqT = setTimeout(() => conq.classList.remove('on'), 2600); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.btn,.hb,.jogo'); if (!b) return;
+  click(); crumble(e.clientX, e.clientY, b.id === 'sub' ? 'stone' : 'dirt');
+  if (b.id === 'sub') conquista('Rumo à inscrição!');
+  else if (b.dataset.conq) conquista(b.dataset.conq);
+  if (b.dataset.mail && EMAIL) {   /* navegador do TikTok/Instagram costuma ignorar mailto: copia o e-mail também */
+    try { navigator.clipboard.writeText(EMAIL).then(() => conquista('E-mail copiado!')).catch(() => {}); } catch (x) {}
+  }
+});
+document.getElementById('ore').addEventListener('click', e => { if (e.target.tagName === 'IMG') { click(); crumble(e.clientX, e.clientY, 'diamond_ore'); conquista('Diamantes!'); } });
+
+window.SA = {click, crumble, reduce};   /* usado pela cena 3D (assets/cena.js) */
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script defer src="assets/cena.js?v=6"></script>
+</body>
+</html>
