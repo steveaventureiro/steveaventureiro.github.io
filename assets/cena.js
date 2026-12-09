@@ -308,7 +308,8 @@
     const a = $('bEntra'); a.href = s.u; a.firstChild.textContent = s.bt;
     if (s.mail) { a.removeAttribute('target'); a.dataset.mail = '1'; } else { a.target = '_blank'; a.rel = 'noopener'; delete a.dataset.mail; }
     const sr = a.querySelector('.sr'); if (sr) sr.hidden = !!s.mail;
-    a.dataset.conq = s.tag;
+    a.dataset.conq = s.tag; a.dataset.ev = 'skybase-entrar-' + s.id;
+    SA.ev && SA.ev('skybase-abriu-' + s.id, s.titulo);
     balao.hidden = true; clearTimeout(escolhe.t);
     escolhe.t = setTimeout(() => { balao.hidden = false; a.focus({preventScroll: true}); pedir(); }, reduce ? 0 : 900);
   }
@@ -324,7 +325,7 @@
   btExp.addEventListener('click', () => {
     if (modo === 'setor') { volta.de = 'geral'; balao.hidden = true; vai('geral', performance.now()); setTimeout(() => teleporta(SPOT.clone()), 350); }
     else { volta.de = modo === 'geral' ? 'casa' : 'geral'; vai(volta.de, performance.now()); }
-    btExp.textContent = modo === 'geral' ? 'Voltar ao Steve' : 'Explorar a Skybase'; btBox = null; SA.click();
+    btExp.textContent = modo === 'geral' ? 'Voltar ao Steve' : 'Explorar a Skybase'; if (modo === 'geral' && SA.ev) SA.ev('skybase-explorar'); btBox = null; SA.click();
   });
 
   /* toque na cena: perto de um setor → abre o setor; no Steve → ele pula */

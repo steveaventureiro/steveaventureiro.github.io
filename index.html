@@ -191,6 +191,7 @@ a{-webkit-tap-highlight-color:transparent}
 </section>
 <footer class="layer bed">
   <div class="c">© Steve Aventureiro</div>
+  <p>Contamos visitas e cliques de forma anônima, sem cookies (GoatCounter).</p>
   <p>Não é um produto oficial do Minecraft. Não aprovado nem associado à Mojang ou à Microsoft.</p>
 </footer>
 <div class="conq" id="conq" role="status" aria-live="polite"><img src="assets/diamond_ore.png" alt=""><b>Conquista obtida!</b><span id="conqTx"></span></div>
@@ -258,9 +259,13 @@ function crumble(x, y, tex) {
 }
 const conq = document.getElementById('conq'), conqTx = document.getElementById('conqTx');
 let conqT = 0;
+/* contador de visitas e cliques (GoatCounter: sem cookies; painel em steveaventureiro.goatcounter.com) */
+const slug = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)/g, '').trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function ev(nome, titulo) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({path: nome, title: titulo || nome, event: true}); } catch (x) {} }
 function conquista(tx) { conqTx.textContent = tx; conq.classList.add('on'); clearTimeout(conqT); conqT = setTimeout(() => conq.classList.remove('on'), 2600); }
 document.addEventListener('click', e => {
   const b = e.target.closest('.btn,.hb,.jogo,.bEntra'); if (!b) return;
+  ev(b.dataset.ev || 'clique-' + slug(b.id === 'sub' ? 'inscrever' : (b.querySelector('strong,.nm,b') || b).textContent), b.getAttribute('href'));
   click(); crumble(e.clientX, e.clientY, b.id === 'sub' ? 'stone' : 'dirt');
   if (b.id === 'sub') conquista('Rumo à inscrição!');
   else if (b.dataset.conq) conquista(b.dataset.conq);
@@ -268,14 +273,15 @@ document.addEventListener('click', e => {
     try { navigator.clipboard.writeText(EMAIL).then(() => conquista('E-mail copiado!')).catch(() => {}); } catch (x) {}
   }
 });
-document.getElementById('ore').addEventListener('click', e => { if (e.target.tagName === 'IMG') { click(); crumble(e.clientX, e.clientY, 'diamond_ore'); conquista('Diamantes!'); } });
+document.getElementById('ore').addEventListener('click', e => { if (e.target.tagName === 'IMG') { click(); crumble(e.clientX, e.clientY, 'diamond_ore'); conquista('Diamantes!'); ev('clique-diamantes'); } });
 
-window.SA = {click, crumble, reduce};   /* usado pela cena 3D (assets/cena.js) */
+window.SA = {click, crumble, reduce, ev};   /* usado pela cena 3D (assets/cena.js) */
 }
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
-<script defer src="assets/cena.js?v=23"></script>
+<script defer src="assets/cena.js?v=24"></script>
+<script data-goatcounter="https://steveaventureiro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
